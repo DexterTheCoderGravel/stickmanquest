@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stickman Quest</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+</head>
+<body>
+
+    <div id="game-container">
+
+        
+<!-- GAME START SCREEN -->
+<!-- GAME START SCREEN -->
+<div id="start-screen">
+    <div class="start-content">
+        <h1>STICKMAN QUEST</h1>
+        <h2>ULTIMATE EDITION</h2>
+
+        <div id="main-menu-buttons">
+            <button id="start-game-btn" type="button">START</button>
+            <button id="start-characters-btn" type="button">CHARACTERS</button>
+            <button id="start-settings-btn" type="button">SETTINGS</button>
+        </div>
+
+        <div id="world-panel" class="hidden">
+    <h2>SELECT WORLD</h2>
+
+    <div id="world-grid"></div>
+
+    <button id="world-back-btn" type="button">
+        BACK
+    </button>
+</div>
+
+        <div id="difficulty-panel" class="hidden">
+            <h3>Choose Your Difficulty</h3>
+
+            <select id="difficulty-select">
+                <option value="" selected disabled>-- Select Difficulty --</option>
+                <option value="veryEasy">Very Easy</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+                <option value="veryHard">Very Hard</option>
+                <option value="impossible">Impossible</option>
+            </select>
+
+            <div class="custom-difficulty">
+    <button id="difficulty-display" type="button">
+        Select Difficulty ▾
+    </button>
+
+    <div id="difficulty-options" class="hidden">
+        <button type="button" data-value="veryEasy">Very Easy</button>
+        <button type="button" data-value="easy">Easy</button>
+        <button type="button" data-value="medium">Medium</button>
+        <button type="button" data-value="hard">Hard</button>
+        <button type="button" data-value="veryHard">Very Hard</button>
+        <button type="button" data-value="impossible">Impossible</button>
+    </div>
+</div>
+
+            <button id="confirm-start-btn" type="button" disabled>
+                SELECT WORLD
+            </button>
+
+            <button id="back-to-menu-btn" type="button">BACK</button>
+        </div>
+
+        <p class="start-hint">
+    Your adventure awaits!
+</p>
+
+<p class="game-features">
+    5 WORLDS • 250 LEVELS • 7 CHARACTERS
+</p>
+    </div>
+</div>
+
+
+        <div id="hud">
+            <div>Level: <span id="hud-level">1</span>/50</div>
+
+            <div class="health-container">
+    <div class="health-label">
+        ♥ HP:
+        <span id="hud-hp">100</span>/
+        <span id="hud-max-hp">100</span>
+    </div>
+
+    <div class="health-track">
+        <div id="health-fill"></div>
+    </div>
+</div>
+
+            <div>Gold: $<span id="hud-gold">0</span></div>
+
+            <div>Weapon: <span id="hud-weapon">Melee</span></div>
+
+            <div>Character: <span id="hud-character">Knight</span></div>
+
+            <div>Gems: <span id="hud-gems">0</span></div>
+
+            <div class="hud-buttons">
+    <button id="upgrades-btn">Upgrades</button>
+    <button id="gems-btn">Gems</button>
+    <button id="quests-btn">Quests</button>
+    <button id="settings-btn">Settings</button>
+    <button id="leave-btn">Leave</button>
+</div>
+            
+
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <div id="controls">
+            <p>
+                A / D or Arrow Keys: Move |
+                W / Space: Jump |
+                F / E: Sword Attack |
+                Q / Shift: Bow Attack |
+                R: Character Special Ability |
+                H: Hover (Hold)
+            </p>
+        </div>
+
+        <div id="shop-modal" class="hidden">
+            <div class="shop-content">
+
+                <h2>Game Menu</h2>
+
+                <p>Your Wealth: $<span id="shop-gold">0</span></p>
+
+                <div class="shop-tabs hidden" aria-label="Menu categories">
+
+            <button id="index-tab" class="shop-tab active" type="button">
+             Discovery
+            </button>
+
+            <button id="gem-shop-tab" class="shop-tab" type="button">
+             Gem Upgrades
+            </button>
+
+        </div>
+
+                <div id="characters-panel" class="shop-panel">
+                    <div id="character-description">
+                        <div id="character-preview"></div>
+                        <h3 id="character-name">Knight</h3>
+                        <p id="character-info">
+                            A balanced warrior with strong defense.
+                        </p>
+                        <p id="character-ability">
+                            Special: Shield Bash
+                        </p>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Knight Character</span>
+                        <button id="equip-knight">Equip</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Rogue Character</span>
+                        <button id="buy-rogue">Buy ($100)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Archer Character</span>
+                        <button id="buy-archer-character">Buy ($225)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Mage Character</span>
+                        <button id="buy-mage">Buy ($175)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Robot Character</span>
+                        <button id="buy-robot">Buy ($250)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Shadow Ninja</span>
+                        <button id="buy-shadow">Buy ($400)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Doctor Character</span>
+                        <button id="buy-doctor">Buy ($325)</button>
+                    </div>
+                </div>
+
+                <div id="upgrades-panel" class="shop-panel hidden">
+                    <h3>Upgrades</h3>
+                    <div class="shop-item">
+                        <span>Heal to Max HP</span>
+                        <button id="buy-heal">Buy ($25)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Reinforced Sword (+15 Damage)</span>
+                        <button id="buy-damage">Buy ($30)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Stronger Body (+25 Max HP)</span>
+                        <button id="buy-maxhp">Buy ($40)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Armor (Set HP to 300)</span>
+                        <button id="buy-armor">Buy ($75)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Triple Jump (Jump 3 Times)</span>
+                        <button id="buy-triplejump">Buy ($125)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Wield a Bow</span>
+                        <button id="buy-archer">Buy ($75)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Hover Boots</span>
+                        <button id="buy-hoverboots">Buy ($200)</button>
+                    </div>
+                </div>
+
+                <div id="index-panel" class="shop-panel hidden">
+                    <h3>Discovery</h3>
+                    <p>Gems: <span id="index-gems">0</span></p>
+                    <div id="index-list"></div>
+                </div>
+
+                <div id="settings-panel" class="shop-panel hidden">
+                    <h3>Audio Settings</h3>
+                    
+                    <div class="settings-control">
+                        <label for="sfx-volume">Sound Effect Loudness</label>
+                        <input id="sfx-volume" type="range" min="0" max="100" value="100">
+                        <span id="sfx-volume-value">100%</span>
+                    </div>
+                    <div class="settings-toggle">
+                        <span>Sound Effects</span>
+                        <button id="sfx-toggle" type="button">On</button>
+                    </div>
+
+                    <div class="restart-section">
+                        <h3>Restart Game</h3>
+                        <p>Restarting removes all saved progress and returns you to level 1.</p>
+
+                        <button id="restart-game-btn" class="menu-restart-btn">
+                            Restart Game
+                        </button>
+                    </div>
+                </div>
+
+                <div id="gem-shop-panel" class="shop-panel hidden">
+                    <h3>Gem Upgrades</h3>
+                    <p>Gems: <span id="gem-shop-gems">0</span></p>
+                    <div id="gem-shop-list"></div>
+                </div>
+
+                <div id="quests-panel" class="shop-panel hidden">
+    <h3>World Quests</h3>
+    <p>Complete your adventure and claim rewards!</p>
+    <div id="world-quest-list"></div>
+</div>
+
+                <button id="close-shop-btn">Back to Game</button>
+
+            </div>
+        </div>
+
+        <div id="screen-overlay" class="hidden">
+            <h1 id="overlay-title">GAME OVER</h1>
+
+            <p id="overlay-desc">
+                The hazards claimed your journey.
+            </p>
+
+            <div id="final-level-actions" class="hidden">
+                <button id="continue-btn">Continue Playing</button>
+                <button id="restart-to-one-btn">Restart at Level 1</button>
+            </div>
+
+            <button id="restart-btn">Respawn</button>
+        </div>
+
+    </div>
+
+    <!-- <div id="cutscene-overlay" class="hidden"> -->
+        <!-- <div id="cutscene-speaker">(Player)</div> -->
+        <!-- <div id="cutscene-stage"></div> -->
+        <!-- <div id="cutscene-text"></div> -->
+        <!-- <button id="skip-cutscene-btn">Skip</button> -->
+    <!-- </div> -->
+
+    <script src="game.js"></script>
+
+</body>
+</html>
