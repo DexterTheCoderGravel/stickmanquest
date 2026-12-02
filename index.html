@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stickman Quest</title>
+    <!-- <link rel="icon" type="image/svg+xml" href="./icon.svg"> -->
+    <!-- <img src="logo.svg" class="game-logo" alt="Stickman Quest"> -->
+    <link rel="icon" type="image/svg+xml" href="./1000020154.svg">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+</head>
+<body>
+
+    <div id="game-container">
+
+        
+<!-- GAME START SCREEN -->
+<!-- GAME START SCREEN -->
+<div id="start-screen">
+    <div class="start-content">
+        <h1>STICKMAN QUEST</h1>
+        <!-- <h2>ULTIMATE EDITION</h2> -->
+
+        <div id="main-menu-buttons">
+            <button id="start-game-btn" type="button">START</button>
+            <button id="start-characters-btn" type="button">CHARACTERS</button>
+            <button id="start-settings-btn" type="button">SETTINGS</button>
+        </div>
+
+        <div id="world-panel" class="hidden">
+    <h2>SELECT WORLD</h2>
+
+    <div id="world-grid"></div>
+
+    <button id="world-back-btn" type="button">
+        BACK
+    </button>
+</div>
+
+        <div id="difficulty-panel" class="hidden">
+            <h3>Choose Your Difficulty</h3>
+
+            <select id="difficulty-select">
+                <option value="" selected disabled>-- Select Difficulty --</option>
+                <option value="veryEasy">Very Easy</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+                <option value="veryHard">Very Hard</option>
+                <option value="impossible">Impossible</option>
+            </select>
+
+            <div class="custom-difficulty">
+    <button id="difficulty-display" type="button">
+        Select Difficulty ▾
+    </button>
+
+    <div id="difficulty-options" class="hidden">
+        <button type="button" data-value="veryEasy">Very Easy</button>
+        <button type="button" data-value="easy">Easy</button>
+        <button type="button" data-value="medium">Medium</button>
+        <button type="button" data-value="hard">Hard</button>
+        <button type="button" data-value="veryHard">Very Hard</button>
+        <button type="button" data-value="impossible">Impossible</button>
+    </div>
+</div>
+
+            <button id="confirm-start-btn" type="button" disabled>
+                SELECT WORLD
+            </button>
+
+            <button id="back-to-menu-btn" type="button">BACK</button>
+        </div>
+
+        <div class="start-bottom-row">
+
+            <button id="start-updates-btn" type="button">
+    UPDATE LOG
+</button>
+
+    <p class="start-hint">
+        Your adventure awaits!
+    </p>
+
+    <button id="start-tutorial-btn" type="button">
+        TUTORIAL
+    </button>
+
+</div>
+
+<p class="game-features">
+    5 WORLDS • 250 LEVELS • 7 CHARACTERS
+</p>
+    </div>
+</div>
+
+
+        <div id="hud">
+            <div>Level: <span id="hud-level">1</span>/50</div>
+
+            <div class="health-container">
+    <div class="health-label">
+        ♥ HP:
+        <span id="hud-hp">100</span>/
+        <span id="hud-max-hp">100</span>
+    </div>
+
+    <div class="health-track">
+        <div id="health-fill"></div>
+    </div>
+</div>
+
+            <div>Gold: $<span id="hud-gold">0</span></div>
+
+            <div>Weapon: <span id="hud-weapon">Melee</span></div>
+
+            <div>Character: <span id="hud-character">Knight</span></div>
+
+            <div>Gems: <span id="hud-gems">0</span></div>
+
+            <div class="hud-buttons">
+    <button id="upgrades-btn">Upgrades</button>
+    <button id="gems-btn">Gems</button>
+    <button id="quests-btn">Quests</button>
+    <button id="settings-btn">Settings</button>
+    <button id="leave-btn">Leave</button>
+</div>
+            
+
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <div id="controls">
+            <p>
+                A / D or Arrow Keys: Move |
+                W / Space: Jump |
+                S: Crouch |
+                F / E: Sword Attack |
+                Q / Shift: Bow Attack |
+                R: Character Special Ability |
+                H: Hover (Hold) |
+                T: Interact 
+            </p>
+        </div>
+
+        <div id="shop-modal" class="hidden">
+            <div class="shop-content">
+
+
+       <div id="upgrade-tutorial-message">
+                TUTORIAL - STEP 6/7
+            <p>You can spend gold on upgrades!</p>
+            <small>Click Back to Game when you're ready.</small>
+        </div>
+
+
+                <h2>Game Menu</h2>
+
+                <p>Your Wealth: $<span id="shop-gold">0</span></p>
+
+                <div class="shop-tabs hidden" aria-label="Menu categories">
+
+            <button id="index-tab" class="shop-tab active" type="button">
+             Discovery
+            </button>
+
+            <button id="gem-shop-tab" class="shop-tab" type="button">
+             Gem Upgrades
+            </button>
+
+        </div>
+
+                <div id="characters-panel" class="shop-panel">
+                    <div id="character-description">
+                        <div id="character-preview"></div>
+                        <h3 id="character-name">Knight</h3>
+                        <p id="character-info">
+                            A balanced warrior with strong defense.
+                        </p>
+                        <p id="character-ability">
+                            Special: Shield Bash
+                        </p>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Knight Character</span>
+                        <button id="equip-knight">Equip</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Rogue Character</span>
+                        <button id="buy-rogue">Buy ($100)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Archer Character</span>
+                        <button id="buy-archer-character">Buy ($225)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Mage Character</span>
+                        <button id="buy-mage">Buy ($175)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Robot Character</span>
+                        <button id="buy-robot">Buy ($250)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Shadow Ninja</span>
+                        <button id="buy-shadow">Buy ($400)</button>
+                    </div>
+
+                    <div class="shop-item character-item">
+                        <span>Doctor Character</span>
+                        <button id="buy-doctor">Buy ($325)</button>
+                    </div>
+                </div>
+
+                <div id="upgrades-panel" class="shop-panel hidden">
+                    <h3>Upgrades</h3>
+                    <div class="shop-item">
+                        <span>Heal to Max HP</span>
+                        <button id="buy-heal">Buy ($25)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Reinforced Sword (+15 Damage)</span>
+                        <button id="buy-damage">Buy ($30)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Stronger Body (+25 Max HP)</span>
+                        <button id="buy-maxhp">Buy ($40)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Wield a Bow</span>
+                        <button id="buy-archer">Buy ($250)</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <span>Hover Boots</span>
+                        <button id="buy-hoverboots">Buy ($150)</button>
+                    </div>
+                </div>
+
+                <div id="index-panel" class="shop-panel hidden">
+                    <h3>Discovery</h3>
+                    <p>Gems: <span id="index-gems">0</span></p>
+                    <div id="index-list"></div>
+                </div>
+
+                <div id="settings-panel" class="shop-panel hidden">
+                    <h3>Audio Settings</h3>
+                    
+                    <div class="settings-control">
+                        <label for="sfx-volume">Sound Effect Loudness</label>
+                        <input id="sfx-volume" type="range" min="0" max="100" value="100">
+                        <span id="sfx-volume-value">100%</span>
+                    </div>
+                    <div class="settings-toggle">
+                        <span>Sound Effects</span>
+                        <button id="sfx-toggle" type="button">On</button>
+                    </div>
+
+                    <div class="restart-section">
+                        <h3>Restart Game</h3>
+                        <p>Restarting removes all saved progress and returns you to level 1.</p>
+
+                        <button id="restart-game-btn" class="menu-restart-btn">
+                            Restart Game
+                        </button>
+                    </div>
+                </div>
+
+                <div id="gem-shop-panel" class="shop-panel hidden">
+                    <h3>Gem Upgrades</h3>
+                    <p>Gems: <span id="gem-shop-gems">0</span></p>
+                    <div id="gem-shop-list"></div>
+                </div>
+
+                <div id="quests-panel" class="shop-panel hidden">
+    <h3>World Quests</h3>
+    <p>Complete your adventure and claim rewards!</p>
+    <div id="world-quest-list"></div>
+</div>
+
+                <button id="close-shop-btn">Back to Game</button>
+
+            </div>
+        </div>
+
+        <div id="screen-overlay" class="hidden">
+            <h1 id="overlay-title">GAME OVER</h1>
+
+            <p id="overlay-desc">
+                The hazards claimed your journey.
+            </p>
+
+            <div id="final-level-actions" class="hidden">
+                <button id="continue-btn">Continue Playing</button>
+                <button id="restart-to-one-btn">Restart at Level 1</button>
+            </div>
+
+            <button id="restart-btn">Respawn</button>
+        </div>
+
+    </div>
+
+    <!-- <div id="cutscene-overlay" class="hidden"> -->
+        <!-- <div id="cutscene-speaker">(Player)</div> -->
+        <!-- <div id="cutscene-stage"></div> -->
+        <!-- <div id="cutscene-text"></div> -->
+        <!-- <button id="skip-cutscene-btn">Skip</button> -->
+    <!-- </div> -->
+
+    <div id="tutorial-panel" class="hidden">
+
+    <div class="tutorial-content">
+
+        <h1>HOW TO PLAY</h1>
+        <p class="tutorial-subtitle">
+            Your adventure starts here!
+        </p>
+
+        <h2>🎮 Controls</h2>
+
+        <div class="tutorial-controls">
+            <span><kbd>A</kbd> <kbd>←</kbd></span>
+            <span>Move left</span>
+
+            <span><kbd>D</kbd> <kbd>→</kbd></span>
+            <span>Move right</span>
+
+            <span><kbd>W</kbd> <kbd>↑</kbd> <kbd>SPACE</kbd></span>
+            <span>Jump</span>
+
+            <span><kbd>S</kbd></span>
+            <span>Crouch</span>
+
+            <span><kbd>F</kbd> <kbd>E</kbd></span>
+            <span>Sword attack</span>
+
+            <span><kbd>Q</kbd> <kbd>SHIFT</kbd></span>
+            <span>Shoot bow</span>
+
+            <span><kbd>R</kbd></span>
+            <span>Character ability</span>
+
+            <span><kbd>H</kbd></span>
+            <span>Hover boots</span>
+
+            <span><kbd>T</kbd></span>
+            <span>Interact with side quest objectives</span>
+        </div>
+
+        <h2>⚔️ Gameplay</h2>
+
+        <p>
+            Explore levels, defeat enemies and avoid dangerous
+            obstacles. Reach the exit portal to progress to
+            the next level.
+        </p>
+
+        <p>
+            Crouching reduces incoming damage, but also
+            reduces movement speed and attack damage.
+        </p>
+
+        <p>
+            Every character has a unique special ability.
+            Abilities require time to recharge after use.
+        </p>
+
+        <h2>🪙 Gold & Upgrades</h2>
+
+        <p>
+            Defeat enemies and open treasure chests to earn
+            gold. Spend gold on healing, stronger weapons,
+            increased health, bows and hover boots.
+        </p>
+
+        <h2>💎 Gems</h2>
+
+        <p>
+            Earn gems by completing quests, claiming discovery
+            rewards and opening rarer treasure chests.
+        </p>
+
+        <p>
+            Spend gems on permanent upgrades, additional jumps
+            and cosmetic accessories.
+        </p>
+
+        <div class="tutorial-controls">
+            <span>Double Jump</span>
+            <span>15 Gems</span>
+
+            <span>Triple Jump</span>
+            <span>25 Gems</span>
+
+            <span>Quadruple Jump</span>
+            <span>50 Gems</span>
+
+            <span>Quintuple Jump</span>
+            <span>75 Gems</span>
+        </div>
+
+        <h2>📖 Discovery</h2>
+
+        <p>
+            Discover new enemies, bosses and obstacles
+            throughout your adventure. Visit Discovery
+            to claim your gem rewards.
+        </p>
+
+        <h2>🌍 Worlds</h2>
+
+        <p>
+            Explore five unique worlds containing 50 levels each.
+            Battle powerful bosses and unlock new characters
+            by completing worlds.
+        </p>
+
+        <div class="tutorial-worlds">
+            <div style="color:#66dd77">
+                🌲 Enchanted Forest — Levels 1–50
+            </div>
+
+            <div style="color:#ff7733">
+                🌋 Volcano — Levels 51–100
+            </div>
+
+            <div style="color:#77ddff">
+                ❄️ Ice Castle — Levels 101–150
+            </div>
+
+            <div style="color:#aabbcc">
+                ⚙️ Robot Factory — Levels 151–200
+            </div>
+
+            <div style="color:#bb77ff">
+                🌑 Shadow Realm — Levels 201–250
+            </div>
+        </div>
+
+        <h2>🔮 Secret Quests</h2>
+
+        <p>
+            Hidden portals can be found throughout the worlds.
+            Walk into one to enter a secret level.
+            Complete its objectives and escape through the
+            exit portal to earn bonus rewards.
+        </p>
+
+        <h2>👑 Boss Battles</h2>
+
+        <p>
+            Encounter a boss every 10 levels. Learn their
+            attack patterns, dodge their attacks and use
+            your abilities to defeat them.
+        </p>
+
+        <p>
+            Every world ends with an especially powerful boss.
+            Upgrade your character before challenging them!
+        </p>
+
+        <button id="tutorial-back-btn">
+            Back to Home
+        </button>
+
+    </div>
+
+</div>
+
+<div id="updates-panel" class="hidden">
+
+    <div class="tutorial-content">
+
+        <h1>UPDATE LOG</h1>
+
+        <p class="tutorial-subtitle">
+            See what's new in Stickman Quest!
+        </p>
+
+        <div class="update-entry">
+
+            <h2>Version 1.0</h2>
+
+            <p class="update-date">November 28, 2026</p>
+
+            <h3 class="update-new">NEW FEATURES</h3>
+
+            <ul>
+                <li>Added the tutorial menu.</li>
+                <li>Added a custom game logo.</li>
+                <li>Added automatic secret portal entry.</li>
+                <li>Added new jump upgrades.</li>
+                <li>Added themed obstacles for each world.</li>
+            </ul>
+
+            <h3 class="update-improved">IMPROVEMENTS</h3>
+
+            <ul>
+                <li>Improved boss melee attacks.</li>
+                <li>Improved hover boots design.</li>
+                <li>Redesigned factory crushers.</li>
+            </ul>
+
+            <h3 class="update-fixed">BUG FIXES</h3>
+
+            <ul>
+                <li>Fixed chests spawning on spikes.</li>
+                <li>Fixed chests spawning near portals.</li>
+                <li>Fixed completed side quest re-entry.</li>
+                <li>Fixed damage resetting when switching characters.</li>
+            </ul>
+
+        </div>
+
+        <button id="updates-back-btn">
+            Back to Home
+        </button>
+
+    </div>
+
+</div>
+
+<script src="game.js"></script>
+
+</body>
+</html>
